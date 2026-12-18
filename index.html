@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كافيه الدفء | قهوة مختصة</title>
+<meta name="description" content="صفحة هبوط لكافيه قهوة مختصة مع قائمة المشروبات ونموذج حجز طاولة تجريبي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf6ef; --card:#ffffff; --ink:#2b1d14; --muted:#7a6656;
+    --brand:#8a4b2a; --brand-dark:#5e3019; --accent:#e2a24a; --line:#eadfce;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{overflow-x:hidden}
+  .hero{overflow:hidden}
+  body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1100px,92%);margin-inline:auto}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:10;background:rgba(251,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{font-weight:800;font-size:1.4rem;color:var(--brand-dark)}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:26px;list-style:none;font-weight:600}
+  nav a:hover{color:var(--brand)}
+  .btn{display:inline-block;background:var(--brand);color:#fff;padding:12px 26px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:1rem;transition:.2s}
+  .btn:hover{background:var(--brand-dark);transform:translateY(-2px)}
+  .btn.light{background:transparent;color:var(--brand-dark);border:2px solid var(--brand-dark)}
+  .btn.light:hover{background:var(--brand-dark);color:#fff}
+
+  /* Hero */
+  .hero{padding:70px 0 90px;background:
+    radial-gradient(circle at 15% 20%,rgba(226,162,74,.25),transparent 45%),
+    radial-gradient(circle at 90% 80%,rgba(138,75,42,.18),transparent 45%)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .tag{display:inline-block;background:#f3e3cc;color:var(--brand-dark);padding:4px 16px;border-radius:999px;font-weight:600;font-size:.9rem;margin-bottom:16px}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.35;font-weight:800;color:var(--brand-dark)}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--muted);font-size:1.1rem;margin:18px 0 28px;max-width:520px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:34px;margin-top:38px}
+  .stats b{display:block;font-size:1.7rem;color:var(--brand-dark)}
+  .stats small{color:var(--muted)}
+  .cup-wrap{display:grid;place-items:center}
+  .cup{width:min(380px,80%);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#8a4b2a,#3d200f);display:grid;place-items:center;box-shadow:0 30px 60px rgba(94,48,25,.35);position:relative}
+  .cup::after{content:"";position:absolute;inset:-18px;border:2px dashed var(--accent);border-radius:50%;opacity:.7}
+  .cup svg{width:62%}
+
+  /* Sections */
+  section{padding:80px 0}
+  .head{text-align:center;margin-bottom:46px}
+  .head h2{font-size:2rem;color:var(--brand-dark);font-weight:800}
+  .head p{color:var(--muted)}
+
+  /* Features */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center;transition:.25s}
+  .feature:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(94,48,25,.12)}
+  .feature .ic{font-size:2.4rem;margin-bottom:10px}
+  .feature h3{margin-bottom:6px;color:var(--brand-dark)}
+  .feature p{color:var(--muted);font-size:.95rem}
+
+  /* Menu */
+  #menu{background:#f4ebdd}
+  .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+  .tab{padding:8px 22px;border-radius:999px;border:2px solid var(--brand);background:transparent;color:var(--brand);font-weight:700;cursor:pointer;font-family:inherit;font-size:1rem}
+  .tab.active{background:var(--brand);color:#fff}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .item{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:16px 18px;border:1px solid var(--line)}
+  .item .em{font-size:2.2rem;background:#f8eddc;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;flex-shrink:0}
+  .item h4{color:var(--brand-dark)}
+  .item p{color:var(--muted);font-size:.88rem;line-height:1.5}
+  .item .price{margin-inline-start:auto;font-weight:800;color:var(--brand);white-space:nowrap}
+  .item.hide{display:none}
+
+  /* Reservation */
+  .book{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .book-info h2{font-size:2rem;color:var(--brand-dark);margin-bottom:10px}
+  .book-info p{color:var(--muted);margin-bottom:18px}
+  .book-info li{list-style:none;margin-bottom:8px;font-weight:600}
+  form{background:var(--card);padding:30px;border-radius:24px;border:1px solid var(--line);box-shadow:0 20px 40px rgba(94,48,25,.1)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-weight:600;margin:12px 0 4px;font-size:.92rem}
+  input,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;background:#fffdf9}
+  input:focus,select:focus{outline:none;border-color:var(--brand)}
+  form .btn{width:100%;margin-top:20px}
+  .msg{margin-top:14px;padding:12px;border-radius:12px;background:#e6f4e6;color:#1d5a1d;text-align:center;font-weight:600;display:none}
+  .note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px}
+
+  /* Footer */
+  footer{background:var(--brand-dark);color:#e9dccb;padding:40px 0;text-align:center}
+  footer b{color:#fff;font-size:1.3rem}
+  footer p{margin-top:6px;font-size:.9rem}
+
+  @media (max-width:820px){
+    nav ul{display:none}
+    .hero-grid,.book{grid-template-columns:1fr}
+    .hero{padding:40px 0 60px}
+    .cup-wrap{order:-1}
+    .cup{width:230px}
+    .stats{gap:22px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">كافيه <span>الدفء</span></a>
+    <nav>
+      <ul>
+        <li><a href="#about">لماذا نحن</a></li>
+        <li><a href="#menu">القائمة</a></li>
+        <li><a href="#book">احجز طاولة</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#book">احجز الآن</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">☕ قهوة مختصة محمصة يوميًا</span>
+        <h1>فنجان واحد يغيّر <em>مزاج</em> يومك كله</h1>
+        <p>نختار أجود حبوب البن ونحمصها طازجة كل صباح، لنقدم لك قهوة بطعم دافئ ومكان هادئ تحب الرجوع إليه.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#menu">تصفح القائمة</a>
+          <a class="btn light" href="#book">احجز طاولة</a>
+        </div>
+        <div class="stats">
+          <div><b>+25</b><small>صنف مشروبات</small></div>
+          <div><b>4.9★</b><small>تقييم الزوار</small></div>
+          <div><b>+5000</b><small>عميل سعيد</small></div>
+        </div>
+      </div>
+      <div class="cup-wrap">
+        <div class="cup">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 30c-8 12 8 18 0 30M95 25c-8 12 8 18 0 30M130 30c-8 12 8 18 0 30" stroke="#e2a24a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M35 80h120v45a45 45 0 0 1-45 45H80a45 45 0 0 1-45-45V80z" fill="#fbf6ef"/>
+            <path d="M155 95h12a20 20 0 0 1 0 40h-17" stroke="#fbf6ef" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="95" cy="80" rx="60" ry="10" fill="#e2a24a"/>
+            <path d="M25 182h140" stroke="#e2a24a" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="head"><h2>لماذا كافيه الدفء؟</h2><p>تفاصيل صغيرة تصنع تجربة مختلفة</p></div>
+      <div class="features">
+        <div class="feature"><div class="ic">🌱</div><h3>حبوب مختارة</h3><p>بن من أفضل المزارع، يُحمَّص بعناية ليحافظ على نكهته.</p></div>
+        <div class="feature"><div class="ic">👨‍🍳</div><h3>باريستا محترفون</h3><p>فريق مدرّب يحضّر كل كوب بدقة وشغف.</p></div>
+        <div class="feature"><div class="ic">🛋️</div><h3>أجواء هادئة</h3><p>جلسات مريحة وواي فاي سريع للعمل أو اللقاء مع الأصدقاء.</p></div>
+        <div class="feature"><div class="ic">🍰</div><h3>حلويات طازجة</h3><p>تُخبز يوميًا لتناسب قهوتك المفضلة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <div class="head"><h2>قائمة المشروبات</h2><p>اختر قسمك المفضل</p></div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-cat="all">الكل</button>
+        <button class="tab" data-cat="hot">ساخن</button>
+        <button class="tab" data-cat="cold">بارد</button>
+        <button class="tab" data-cat="sweet">حلويات</button>
+      </div>
+      <div class="menu-grid">
+        <div class="item" data-cat="hot"><div class="em">☕</div><div><h4>إسبريسو مضاعف</h4><p>شوتان من البن المختص</p></div><span class="price">35 ج</span></div>
+        <div class="item" data-cat="hot"><div class="em">🥛</div><div><h4>كابتشينو</h4><p>رغوة حليب كريمية</p></div><span class="price">45 ج</span></div>
+        <div class="item" data-cat="hot"><div class="em">🍫</div><div><h4>موكا</h4><p>قهوة مع شوكولاتة غنية</p></div><span class="price">55 ج</span></div>
+        <div class="item" data-cat="cold"><div class="em">🧊</div><div><h4>آيس لاتيه</h4><p>قهوة باردة مع حليب</p></div><span class="price">50 ج</span></div>
+        <div class="item" data-cat="cold"><div class="em">🍹</div><div><h4>كولد برو</h4><p>منقوع على البارد 18 ساعة</p></div><span class="price">60 ج</span></div>
+        <div class="item" data-cat="cold"><div class="em">🥤</div><div><h4>فرابتشينو كراميل</h4><p>مثلج مع صوص الكراميل</p></div><span class="price">65 ج</span></div>
+        <div class="item" data-cat="sweet"><div class="em">🥐</div><div><h4>كرواسون بالزبدة</h4><p>مخبوز طازج كل صباح</p></div><span class="price">40 ج</span></div>
+        <div class="item" data-cat="sweet"><div class="em">🍰</div><div><h4>تشيز كيك</h4><p>بصوص التوت البري</p></div><span class="price">70 ج</span></div>
+        <div class="item" data-cat="sweet"><div class="em">🍪</div><div><h4>كوكيز شوكولاتة</h4><p>مقرمش من الخارج وطري من الداخل</p></div><span class="price">30 ج</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="container book">
+      <div class="book-info">
+        <h2>احجز طاولتك الآن</h2>
+        <p>املأ النموذج وسنؤكد حجزك في أقرب وقت.</p>
+        <ul>
+          <li>🕗 يوميًا من 8 صباحًا حتى 12 منتصف الليل</li>
+          <li>📍 العنوان: شارع النيل، القاهرة (تجريبي)</li>
+          <li>📞 الهاتف: 0100 000 0000 (تجريبي)</li>
+        </ul>
+      </div>
+      <form id="bookForm">
+        <div class="row">
+          <div><label for="name">الاسم</label><input id="name" required placeholder="اسمك الكريم"></div>
+          <div><label for="phone">رقم الجوال</label><input id="phone" type="tel" required placeholder="01xxxxxxxxx"></div>
+        </div>
+        <div class="row">
+          <div><label for="date">التاريخ</label><input id="date" type="date" required></div>
+          <div><label for="time">الوقت</label><input id="time" type="time" required></div>
+        </div>
+        <label for="guests">عدد الأشخاص</label>
+        <select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
+        <button class="btn" type="submit">تأكيد الحجز</button>
+        <div class="msg" id="msg"></div>
+        <p class="note">نموذج تجريبي لأغراض العرض، ولا يتم إرسال أي بيانات.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <b>كافيه الدفء</b>
+    <p>مشروع تدريبي لعرض مهارات تصميم وتطوير الواجهات، © 2026</p>
+  </div>
+</footer>
+
+<script>
+  // فلترة القائمة
+  const tabs = document.querySelectorAll('.tab');
+  const items = document.querySelectorAll('.item');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const cat = tab.dataset.cat;
+    items.forEach(i => i.classList.toggle('hide', cat !== 'all' && i.dataset.cat !== cat));
+  }));
+
+  // نموذج الحجز التجريبي
+  document.getElementById('bookForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const msg = document.getElementById('msg');
+    msg.textContent = 'شكرًا ' + name + '! تم استلام طلب الحجز (تجريبي) ✅';
+    msg.style.display = 'block';
+    e.target.reset();
+  });
+
+  // منع اختيار تاريخ قديم
+  document.getElementById('date').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
